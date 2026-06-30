@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProjectHub - Project Management Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">📋 ProjectHub</div>
+            <div class="nav-links">
+                <button id="dashboardBtn" class="nav-btn active">Dashboard</button>
+                <button id="projectsBtn" class="nav-btn">Projects</button>
+                <button id="tasksBtn" class="nav-btn">My Tasks</button>
+                <button id="logoutBtn" class="nav-btn logout-btn" style="display:none;">Logout</button>
+                <button id="loginBtn" class="nav-btn login-btn">Login/Register</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">Login</button>
+                    <button class="tab-btn" data-tab="register">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form active">
+                    <h2>Login</h2>
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <p id="loginError" class="error-msg"></p>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form">
+                    <h2>Create Account</h2>
+                    <input type="text" id="registerUsername" placeholder="Username" required>
+                    <input type="email" id="registerEmail" placeholder="Email" required>
+                    <input type="password" id="registerPassword" placeholder="Password" required>
+                    <button type="submit" class="btn-primary">Register</button>
+                    <p id="registerError" class="error-msg"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page active">
+            <h1>Dashboard</h1>
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalProjects">0</div>
+                    <div class="stat-label">Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalTasks">0</div>
+                    <div class="stat-label">Assigned Tasks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="todoCount">0</div>
+                    <div class="stat-label">To Do</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="inProgressCount">0</div>
+                    <div class="stat-label">In Progress</div>
+                </div>
+            </div>
+
+            <div class="dashboard-sections">
+                <div class="section">
+                    <h2>Recent Projects</h2>
+                    <div id="recentProjects" class="projects-list"></div>
+                </div>
+
+                <div class="section">
+                    <h2>Recent Tasks</h2>
+                    <div id="recentTasks" class="tasks-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Page -->
+        <div id="projectsPage" class="page">
+            <div class="page-header">
+                <h1>Projects</h1>
+                <button id="createProjectBtn" class="btn-primary">+ New Project</button>
+            </div>
+
+            <div id="projectsList" class="projects-grid">
+                <p class="empty-message">No projects yet. Create your first one!</p>
+            </div>
+        </div>
+
+        <!-- Project Detail Modal -->
+        <div id="projectModal" class="modal">
+            <div class="modal-content project-modal">
+                <span class="close">&times;</span>
+                <div id="projectDetail">
+                    <!-- Project details loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- My Tasks Page -->
+        <div id="tasksPage" class="page">
+            <h1>My Tasks</h1>
+            <div class="tasks-filter">
+                <button class="filter-btn active" data-status="all">All</button>
+                <button class="filter-btn" data-status="todo">To Do</button>
+                <button class="filter-btn" data-status="in_progress">In Progress</button>
+                <button class="filter-btn" data-status="completed">Completed</button>
+            </div>
+
+            <div id="myTasksList" class="tasks-list">
+                <p class="empty-message">No tasks assigned</p>
+            </div>
+        </div>
+
+        <!-- Create Project Modal -->
+        <div id="createProjectModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Create New Project</h2>
+                <form id="createProjectForm">
+                    <input type="text" id="projectName" placeholder="Project Name" required>
+                    <textarea id="projectDescription" placeholder="Description (optional)" rows="3"></textarea>
+                    <input type="date" id="projectDueDate">
+                    <button type="submit" class="btn-primary">Create Project</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Create Task Modal -->
+        <div id="createTaskModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Create New Task</h2>
+                <form id="createTaskForm">
+                    <input type="text" id="taskTitle" placeholder="Task Title" required>
+                    <textarea id="taskDescription" placeholder="Description (optional)" rows="3"></textarea>
+                    <select id="taskPriority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                    <input type="date" id="taskDueDate">
+                    <button type="submit" class="btn-primary">Create Task</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Task Detail Modal -->
+        <div id="taskModal" class="modal">
+            <div class="modal-content task-modal">
+                <span class="close">&times;</span>
+                <div id="taskDetail">
+                    <!-- Task details loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
